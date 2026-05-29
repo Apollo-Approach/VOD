@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+    <name>Generate Vectors On Demand</name>
+    <id>org.inkscape.vod.generate</id>
+    
+    <param name="threshold" type="int" min="0" max="255" default="127" gui-text="Transparency Threshold (How much background to remove)">127</param>
+    <param name="turdsize" type="int" min="0" max="500" default="2" gui-text="Despeckle (Remove tiny dust &amp; specks)">2</param>
+    <param name="alphamax" type="float" min="0.0" max="5.0" default="1.0" gui-text="Corner Smoothness (Lower = Sharper, Higher = Smoother)">1.0</param>
+    <param name="opttolerance" type="float" min="0.0" max="5.0" default="0.2" gui-text="Curve Simplification (Lower = Exact, Higher = Smooth)">0.2</param>
+    <param name="color_precision" type="optiongroup" appearance="combo" gui-text="Edge Crispness">
+        <option value="6">Normal (Default for Photographs)</option>
+        <option value="8">High Detail (Preserves subtle gradients)</option>
+        <option value="4">Reduced (Flattens soft edges)</option>
+        <option value="2">Low Detail (Fixes broken lines)</option>
+        <option value="1">Minimal (Extreme flat shading)</option>
+    </param>
+    <param name="fillcolor" type="color" default="255" gui-text="Vector Fill Color">255</param>
+    <param name="posterize_colors" type="int" min="0" max="15" default="0" gui-text="Number of Colors (0 = Auto)">0</param>
+    
+    <param name="layer_mode" type="optiongroup" appearance="combo" gui-text="Layer Stacking Mode (VTracer)">
+        <option value="stacked">Stacked (Overlapping Layers)</option>
+        <option value="cutout">Cutout (No Overlapping/Jigsaw)</option>
+    </param>
+    <param name="trace_mode" type="optiongroup" appearance="combo" gui-text="Tracing Style">
+        <option value="vtracer">Standard Shapes (Solid Fill)</option>
+        <option value="autotrace">Single Line Centerline (Smooth Strokes)</option>
+        <option value="trace_skeleton">Fast Sketch Lines (Jagged Strokes)</option>
+        <option value="deep_sketch">AI Sketch &amp; Hatching (Highest Quality)</option>
+    </param>
+    <param name="ai_preprocess" type="optiongroup" appearance="combo" gui-text="Line-Art Pre-Processing (Optional)">
+        <option value="none">None (Original Image)</option>
+        <option value="teed">Light Edge Cleaning</option>
+        <option value="sketchkeras">Aggressive Line Thinning</option>
+        <option value="esrgan">AI Image Upscaling (Fixes gaps)</option>
+    </param>
+
+    <param name="segmentation_mode" type="optiongroup" appearance="combo" gui-text="Background Removal AI Model">
+        <option value="None">None (Original Image)</option>
+        <option value="Portrait">People &amp; Faces</option>
+        <option value="General">General Objects</option>
+        <option value="Matting">Complex Edges (Hair &amp; Fur)</option>
+        <option value="Multi-Pass">Extreme Quality (Multi-Pass)</option>
+    </param>
+    <param name="opt_mode" type="optiongroup" appearance="combo" gui-text="GPU Speed &amp; Memory">
+        <option value="auto">Automatic</option>
+        <option value="speed">Fastest (Needs Good GPU)</option>
+        <option value="lowvram">Safe Mode (For Older GPUs)</option>
+    </param>
+
+    <effect>
+        <object-type>all</object-type>
+        <effects-menu>
+            <submenu name="VOD" />
+        </effects-menu>
+    </effect>
+    <script>
+        <command location="inx" interpreter="python">vod_extension.py</command>
+    </script>
+</inkscape-extension>

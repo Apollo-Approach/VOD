@@ -1,0 +1,55 @@
+wing: vod
+rooms:
+- name: ez_corridorkey
+  description: Files from EZ-CorridorKey/
+  keywords:
+  - ez_corridorkey
+  - ez-corridorkey
+- name: images
+  description: Files from Images/
+  keywords:
+  - images
+  - images
+- name: research
+  description: Files from Research/
+  keywords:
+  - research
+  - research
+- name: scratch
+  description: Files from scratch/
+  keywords:
+  - scratch
+  - scratch
+- name: vod_inkscape
+  description: Files from vod_inkscape/
+  keywords:
+  - vod_inkscape
+  - vod_inkscape
+- name: backend
+  description: Files from backend/
+  keywords:
+  - backend
+  - backend
+- name: documentation
+  description: Files from docs/
+  keywords:
+  - documentation
+  - docs
+- name: scripts
+  description: Files from scripts/
+  keywords:
+  - scripts
+  - scripts
+- name: testing
+  description: Files from tests/
+  keywords:
+  - testing
+  - tests
+- name: frontend
+  description: Files from ui/
+  keywords:
+  - frontend
+  - ui
+- name: general
+  description: Files that don't fit other rooms
+  keywords: []

@@ -1,0 +1,10 @@
+version: '3.8'
+services:
+  api:
+    build: .
+    ports:
+      - "6050:8000"
+    volumes:
+      - ${HOST_SSH_DIR:-~/.ssh}:/root/.ssh:ro
+    environment:
+      - PYTHONUNBUFFERED=1
